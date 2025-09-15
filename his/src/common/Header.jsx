@@ -17,20 +17,20 @@ export default function Header() {
   }, []);
 
   return (
-    <nav className="bg-[#0f223d] text-white">
+    <nav className="bg-[#0f223d] text-white shadow-lg">
       <div className="container mx-auto flex items-center justify-between px-4 py-4">
         {/* Logo */}
-        <div className="text-2xl font-bold text-red-500 flex-shrink-0">
-          🌪️ Natural Disaster
+        <div className="text-2xl sm:text-3xl font-bold text-red-500 flex-shrink-0 transition-transform transform hover:scale-105">
+          🌪️ SafeZone
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden text-white focus:outline-none"
+          className="md:hidden text-white focus:outline-none transition-transform transform hover:scale-110"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           <svg
-            className="w-6 h-6"
+            className="w-8 h-8"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -54,64 +54,39 @@ export default function Header() {
         </button>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex space-x-6">
-          <li>
-            <Link
-              to="/"
-              className="text-red-500 hover:text-orange-400 transition"
-            >
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/videos"
-              className="text-red-500 hover:text-orange-400 transition"
-            >
-              Videos
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/news"
-              className="text-red-500 hover:text-orange-400 transition"
-            >
-              News & Updates
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/quiz"
-              className="text-red-500 hover:text-orange-400 transition"
-            >
-              Test Your Knowledge
-            </Link>
-          </li>
+        <ul className="hidden md:flex space-x-6 text-lg">
+          {["Home", "Videos", "News & Updates", "Test Your Knowledge"].map(
+            (item, i) => (
+              <li key={i}>
+                <Link
+                  to={item === "Home" ? "/" : `/${item.toLowerCase().replace(/\s+/g, "")}`}
+                  className="text-red-500 hover:text-orange-400 transition-transform transform hover:scale-110"
+                >
+                  {item}
+                </Link>
+              </li>
+            )
+          )}
         </ul>
 
-        {/* Right Section */}
+        {/* Right Section (Desktop Only) */}
         <div className="hidden md:flex items-center space-x-4">
-          <input
-            type="text"
-            placeholder="Search..."
-            className="px-3 py-1 rounded-md text-black w-40"
-          />
-          <button className="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-md font-semibold">
+          <button className="bg-orange-500 hover:bg-orange-600 px-6 py-3 rounded-lg font-semibold shadow-lg transition-transform transform hover:scale-105">
             About Us
           </button>
           {isLoggedIn ? (
             <Link
               to="/profile"
-              className="bg-green-500 hover:bg-green-600 px-4 py-2 rounded-md font-semibold text-white"
+              className="bg-green-500 hover:bg-green-600 px-6 py-3 rounded-lg font-semibold text-white shadow-lg transition-transform transform hover:scale-105"
             >
               Profile
             </Link>
           ) : (
             <Link
               to="/login"
-              className="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-md font-semibold text-white"
+              className="bg-red-500 hover:bg-red-600 px-6 py-3 rounded-lg font-semibold text-white shadow-lg transition-transform transform hover:scale-105"
             >
-              profile
+              Login
             </Link>
           )}
         </div>
@@ -119,55 +94,34 @@ export default function Header() {
 
       {/* Mobile Menu Content */}
       {menuOpen && (
-        <div className="md:hidden bg-[#0f223d] px-4 pb-4 space-y-4">
-          <ul className="space-y-2">
-            <li>
-              <Link
-                to="/"
-                className="block text-red-400 hover:text-orange-300"
-              >
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/videos"
-                className="block text-red-400 hover:text-orange-300"
-              >
-                Videos
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/news"
-                className="block text-red-400 hover:text-orange-300"
-              >
-                News & Updates
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/quiz"
-                className="block text-red-400 hover:text-orange-300"
-              >
-                Test Your Knowledge
-              </Link>
-            </li>
+        <div className="md:hidden bg-[#0f223d] px-4 pb-6 space-y-4 animate-fadeIn">
+          <ul className="space-y-3 text-lg">
+            {["Home", "Videos", "news&updates", "Test Your Knowledge"].map(
+              (item, i) => (
+                <li key={i}>
+                  <Link
+                    to={item === "Home" ? "/" : `/${item.toLowerCase().replace(/\s+/g, "")}`}
+                    className="block py-3 px-4 rounded-lg text-red-400 hover:text-orange-300 hover:bg-gray-700 transition-transform transform hover:scale-105"
+                  >
+                    {item}
+                  </Link>
+                </li>
+              )
+            )}
           </ul>
 
-          <div className="flex flex-col space-y-3 mt-4">
-            
-             {isLoggedIn ? (
+          <div className="flex flex-col space-y-4 mt-6">
+            {isLoggedIn ? (
               <Link
                 to="/profile"
-                className="bg-green-500 hover:bg-green-600 px-4 py-2 rounded-md font-semibold text-white text-center"
+                className="bg-green-500 hover:bg-green-600 px-6 py-4 rounded-xl font-semibold text-white text-center text-lg shadow-lg transition-transform transform hover:scale-105"
               >
                 Profile
               </Link>
             ) : (
               <Link
                 to="/login"
-                className="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-md font-semibold text-white text-center"
+                className="bg-red-500 hover:bg-red-600 px-6 py-4 rounded-xl font-semibold text-white text-center text-lg shadow-lg transition-transform transform hover:scale-105"
               >
                 Login
               </Link>

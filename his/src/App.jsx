@@ -21,8 +21,8 @@ export default function App() {
   <Route index element={<Mainpage/>}/>
    
     <Route path="/videos" element={<Videos/>}/> 
-    <Route path="/news" element={<News/>}/> 
-    <Route path="/quiz" element={<Quiz/>} />
+    <Route path="/news&updates" element={<News/>}/> 
+    <Route path="/testyourknowledge" element={<Quiz/>} />
     <Route path="/login" element={<Login/>} />
     <Route path="/profile" element={<Profile/>} />
     <Route path="/chatbot" element={<Geminichat/>} />

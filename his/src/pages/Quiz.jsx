@@ -1,4 +1,3 @@
-// src/components/DisasterGame.jsx
 import React, { useState } from "react";
 
 // ✅ Quiz Data
@@ -146,7 +145,7 @@ export default function DisasterGame() {
     setReorderCompleted(true);
   };
 
-  // ✅ Safely calculate final score
+  // Final Score
   let finalScore = "";
   if (gameType === "quiz" && selectedDisaster) {
     finalScore = `${quizScore} / ${quizData[selectedDisaster].length}`;
@@ -155,37 +154,37 @@ export default function DisasterGame() {
   }
 
   return (
-    <div className="p-6 bg-[#0f223d] min-h-screen flex flex-col items-center">
-      <h2 className="text-2xl font-bold text-white mb-6">
+    <div className="p-4 bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#0f172a] min-h-screen flex flex-col items-center space-y-6">
+      <h2 className="text-2xl sm:text-3xl font-bold text-white text-center">
         Disaster Readiness Game
       </h2>
 
-      {/* Step 1: Choose Game Type */}
+      {/* Step 1: Select Game Type */}
       {!gameType && (
-        <div className="flex gap-4 flex-wrap">
+        <div className="flex flex-wrap gap-4 justify-center">
           <button
             onClick={() => setGameType("quiz")}
-            className="px-6 py-3 rounded-lg bg-orange-500 text-white hover:bg-orange-600"
+            className="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg transform hover:scale-105 transition"
           >
             Quiz Game
           </button>
           <button
             onClick={() => setGameType("reorder")}
-            className="px-6 py-3 rounded-lg bg-orange-500 text-white hover:bg-orange-600"
+            className="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg transform hover:scale-105 transition"
           >
             Reordering Game
           </button>
         </div>
       )}
 
-      {/* Step 2: Choose Disaster */}
+      {/* Step 2: Select Disaster */}
       {gameType && !selectedDisaster && (
-        <div className="flex gap-4 flex-wrap mt-6">
+        <div className="flex flex-wrap gap-4 justify-center mt-4">
           {Object.keys(quizData).map((disaster) => (
             <button
               key={disaster}
               onClick={() => setSelectedDisaster(disaster)}
-              className="px-6 py-3 rounded-lg bg-blue-500 text-white hover:bg-blue-600"
+              className="px-6 py-3 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-semibold shadow-lg transform hover:scale-105 transition"
             >
               {disaster}
             </button>
@@ -197,49 +196,39 @@ export default function DisasterGame() {
       {gameType === "quiz" &&
         selectedDisaster &&
         !quizCompleted && (
-          <div className="bg-[#1a2f4d] p-6 rounded-xl shadow-md w-full max-w-xl mt-6">
-            <h3 className="text-lg text-white mb-4">
-              Q{currentQuestion + 1}.{" "}
-              {quizData[selectedDisaster][currentQuestion].question}
+          <div className="bg-[#1a2f4d] p-6 sm:p-8 rounded-2xl shadow-xl w-full max-w-md flex flex-col space-y-4 animate-fadeIn">
+            <h3 className="text-lg sm:text-xl text-white">
+              Q{currentQuestion + 1}. {quizData[selectedDisaster][currentQuestion].question}
             </h3>
-            <div className="grid gap-3">
-              {quizData[selectedDisaster][currentQuestion].options.map(
-                (option, idx) => {
-                  let buttonClass =
-                    "px-4 py-2 rounded-lg text-white text-left transition ";
-                  if (answered) {
-                    if (
-                      idx === quizData[selectedDisaster][currentQuestion].answer
-                    ) {
-                      buttonClass += "bg-green-600";
-                    } else if (idx === selectedOption) {
-                      buttonClass += "bg-red-600";
-                    } else {
-                      buttonClass += "bg-gray-700";
-                    }
-                  } else {
-                    buttonClass += "bg-gray-700 hover:bg-gray-600";
-                  }
-                  return (
-                    <button
-                      key={idx}
-                      onClick={() => handleQuizAnswer(idx)}
-                      disabled={answered}
-                      className={buttonClass}
-                    >
-                      {option}
-                    </button>
-                  );
+            <div className="flex flex-col gap-3">
+              {quizData[selectedDisaster][currentQuestion].options.map((option, idx) => {
+                let buttonClass = "px-4 py-3 rounded-xl text-left text-white font-medium transition transform ";
+                if (answered) {
+                  if (idx === quizData[selectedDisaster][currentQuestion].answer) buttonClass += "bg-green-600 scale-105";
+                  else if (idx === selectedOption) buttonClass += "bg-red-600 scale-95";
+                  else buttonClass += "bg-gray-700";
+                } else {
+                  buttonClass += "bg-gray-700 hover:bg-gray-600 hover:scale-105";
                 }
-              )}
+                return (
+                  <button
+                    key={idx}
+                    onClick={() => handleQuizAnswer(idx)}
+                    disabled={answered}
+                    className={buttonClass}
+                  >
+                    {option}
+                  </button>
+                );
+              })}
             </div>
             {answered && (
-              <div className="mt-4 flex justify-end">
+              <div className="flex justify-end mt-2">
                 <button
                   onClick={nextQuizQuestion}
-                  className="px-6 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600"
+                  className="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg transform hover:scale-105 transition"
                 >
-                  Next
+                  {currentQuestion + 1 < quizData[selectedDisaster].length ? "Next" : "Finish"}
                 </button>
               </div>
             )}
@@ -250,38 +239,34 @@ export default function DisasterGame() {
       {gameType === "reorder" &&
         selectedDisaster &&
         !reorderCompleted && (
-          <div className="bg-[#1a2f4d] p-6 rounded-xl shadow-md w-full max-w-xl mt-6">
-            <h3 className="text-lg text-white mb-4">
+          <div className="bg-[#1a2f4d] p-6 sm:p-8 rounded-2xl shadow-xl w-full max-w-md flex flex-col space-y-4 animate-fadeIn">
+            <h3 className="text-lg sm:text-xl text-white">
               Arrange tasks in correct order ({selectedDisaster})
             </h3>
-            <div className="grid gap-3">
+            <div className="flex flex-col gap-3">
               {reorderData[selectedDisaster].map((task, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleReorderClick(task)}
                   disabled={selectedOrder.includes(task)}
-                  className={`px-4 py-2 rounded-lg text-white text-left transition ${
-                    selectedOrder.includes(task)
-                      ? "bg-gray-500"
-                      : "bg-gray-700 hover:bg-gray-600"
+                  className={`px-4 py-3 rounded-xl text-left text-white font-medium transition transform ${
+                    selectedOrder.includes(task) ? "bg-gray-500" : "bg-gray-700 hover:bg-gray-600 hover:scale-105"
                   }`}
                 >
                   {task}
                 </button>
               ))}
             </div>
-
             {selectedOrder.length === reorderData[selectedDisaster].length && (
-              <div className="mt-4 flex justify-end">
+              <div className="flex justify-end mt-2">
                 <button
                   onClick={checkReorder}
-                  className="px-6 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600"
+                  className="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg transform hover:scale-105 transition"
                 >
                   Check Order
                 </button>
               </div>
             )}
-
             {selectedOrder.length > 0 && (
               <div className="mt-4 text-white">
                 <p>Your order:</p>
@@ -297,12 +282,12 @@ export default function DisasterGame() {
 
       {/* Final Score */}
       {(quizCompleted || reorderCompleted) && (
-        <div className="bg-[#1a2f4d] p-6 rounded-xl shadow-md w-full max-w-xl mt-6 text-center">
-          <h3 className="text-xl text-white mb-4">Game Completed ✅</h3>
-          <p className="text-lg text-orange-400 mb-4">Your Score: {finalScore}</p>
+        <div className="bg-[#1a2f4d] p-6 sm:p-8 rounded-2xl shadow-xl w-full max-w-md flex flex-col items-center space-y-4 animate-fadeIn">
+          <h3 className="text-xl sm:text-2xl text-white">Game Completed ✅</h3>
+          <p className="text-lg sm:text-xl text-orange-400">Your Score: {finalScore}</p>
           <button
             onClick={restartGame}
-            className="px-6 py-3 rounded-lg bg-orange-500 text-white hover:bg-orange-600"
+            className="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg transform hover:scale-105 transition"
           >
             Play Again
           </button>

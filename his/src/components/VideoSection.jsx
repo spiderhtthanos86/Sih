@@ -4,10 +4,7 @@ import React from "react";
 
 // Replace img with video links (YouTube embed or MP4)
 const videos = [
-    {
-        title: "Understanding Earthquakes",
-        url: "https://www.youtube.com/embed/dJpIU1rSOFY",
-      },
+   
      
       
     {
@@ -32,11 +29,8 @@ const videos = [
   {
     title: "Surviving a Hurricane",
     url: "https://www.youtube.com/embed/oU96rX4WJYc",
-  },
-  {
-    title: "Flood Safety Tips",
-    url: "https://www.youtube.com/embed/pR1C3t4qYpA",
-  },
+  }
+ 
 ];
 
 export default function VideoSection() {
